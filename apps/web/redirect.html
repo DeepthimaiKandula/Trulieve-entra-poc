@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  MSAL v5 redirect bridge. This is the page registered as the SPA redirect URI
+  in Entra (http://localhost:5173/redirect.html).
+
+  After sign-in Microsoft sends the browser here with the authorization code in
+  the URL. This page only hands that response back to MSAL (it stores it in
+  sessionStorage and navigates back to the page that started sign-in, where
+  MsalProvider finishes the login). It is also used by silent token renewal in
+  a hidden iframe when the refresh token has expired.
+
+  Keep this page tiny: no app code, no router, and a fixed <title> so the URL
+  with the code is not shown as the tab title.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Signing in</title>
+  </head>
+  <body>
+    <p>Processing authentication...</p>
+    <script type="module">
+      import { broadcastResponseToMainFrame } from "@azure/msal-browser/redirect-bridge";
+
+      broadcastResponseToMainFrame().catch((error) => {
+        console.error("MSAL redirect bridge failed:", error);
+      });
+    </script>
+  </body>
+</html>
