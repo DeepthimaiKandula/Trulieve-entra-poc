@@ -1,20 +1,11 @@
 {
   "name": "entra-sample",
   "private": true,
-  "description": "Entra ID sign-in sample: React (Vite) frontend + NestJS API backend in one Turborepo",
-  "packageManager": "pnpm@10.34.9",
-  "engines": {
-    "node": ">=24.9"
-  },
+  "type": "module",
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "lint": "turbo run lint"
-  },
-  "devDependencies": {
-    "turbo": "^2.11.12",
-    "typescript": "~6.0.3"
+    "api": "npm --prefix apps/api run dev",
+    "api:test": "npm --prefix apps/api test",
+    "web": "npm --prefix apps/web run dev",
+    "web:test": "npm --prefix apps/web test"
   }
 }
